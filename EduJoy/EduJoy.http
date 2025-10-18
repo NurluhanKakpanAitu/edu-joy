@@ -1,0 +1,171 @@
+@EduJoy_HostAddress = http://localhost:5000
+@token = 
+
+### 1. Регистрация преподавателя
+POST {{EduJoy_HostAddress}}/api/auth/register-teacher
+Content-Type: application/json
+
+{
+  "fullName": "Иванов Иван Иванович",
+  "email": "ivan.teacher@school.kz",
+  "phone": "+77012345678",
+  "organizationName": "Школа №1 Алматы",
+  "password": "Teacher123"
+}
+
+### 2. Вход преподавателя
+POST {{EduJoy_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "ivan.teacher@school.kz",
+  "password": "Teacher123"
+}
+
+### 3. Dashboard преподавателя ⭐ NEW
+GET {{EduJoy_HostAddress}}/api/teacher/dashboard
+Authorization: Bearer {{token}}
+
+### 4. Создание группы (требуется токен преподавателя)
+POST {{EduJoy_HostAddress}}/api/groups
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "name": "Математика 5А",
+  "description": "Углубленное изучение математики для 5 класса"
+}
+
+### 5. Получение всех групп преподавателя
+GET {{EduJoy_HostAddress}}/api/groups
+Authorization: Bearer {{token}}
+
+### 6. Получение конкретной группы
+GET {{EduJoy_HostAddress}}/api/groups/1
+Authorization: Bearer {{token}}
+
+### 7. Добавление ученика в группу (автоматическое создание аккаунтов)
+POST {{EduJoy_HostAddress}}/api/groups/1/students
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "studentFullName": "Петров Петр Петрович",
+  "birthDate": "2012-05-15",
+  "parentFullName": "Петрова Мария Ивановна",
+  "parentEmail": "petrova.maria@mail.kz",
+  "parentPhone": "+77019876543",
+  "classOrAge": "5А класс"
+}
+
+### 8. Получение учеников группы
+GET {{EduJoy_HostAddress}}/api/groups/1/students
+Authorization: Bearer {{token}}
+
+### 9. Вход ученика (используйте nickname из ответа при создании)
+POST {{EduJoy_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "petrov1234",
+  "password": "GENERATED_PASSWORD"
+}
+
+### 10. Dashboard ученика ⭐ NEW
+GET {{EduJoy_HostAddress}}/api/student/dashboard
+Authorization: Bearer {{token}}
+
+### 11. Вход родителя (используйте email и пароль из email/логов)
+POST {{EduJoy_HostAddress}}/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "petrova.maria@mail.kz",
+  "password": "GENERATED_PASSWORD"
+}
+
+### 12. Dashboard родителя ⭐ NEW
+GET {{EduJoy_HostAddress}}/api/parent/dashboard
+Authorization: Bearer {{token}}
+
+### 13. Просмотр детей (токен родителя)
+GET {{EduJoy_HostAddress}}/api/parents/my-children
+Authorization: Bearer {{token}}
+
+### 14. Просмотр конкретного ребенка
+GET {{EduJoy_HostAddress}}/api/parents/my-children/1
+Authorization: Bearer {{token}}
+
+### 15. Смена пароля (для любой роли)
+POST {{EduJoy_HostAddress}}/api/auth/change-password
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "currentPassword": "OLD_PASSWORD",
+  "newPassword": "NewPassword123"
+}
+
+### 16. Создание урока (токен преподавателя)
+POST {{EduJoy_HostAddress}}/api/lessons
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "groupId": 1,
+  "title": "Деление дробей",
+  "description": "Повторение темы дробей",
+  "type": "theory"
+}
+
+### 17. Получение уроков группы (токен преподавателя)
+GET {{EduJoy_HostAddress}}/api/teacher/groups/1/lessons
+Authorization: Bearer {{token}}
+
+### 18. Получение уроков ученика (токен ученика)
+GET {{EduJoy_HostAddress}}/api/student/lessons
+Authorization: Bearer {{token}}
+
+### 19. Отметить урок как пройденный (токен ученика)
+POST {{EduJoy_HostAddress}}/api/student/lessons/1/complete
+Authorization: Bearer {{token}}
+
+### 20. Получение прогресса группы (токен преподавателя)
+GET {{EduJoy_HostAddress}}/api/teacher/groups/1/progress
+Authorization: Bearer {{token}}
+
+### 21. Получение уроков ребенка (токен родителя)
+GET {{EduJoy_HostAddress}}/api/parent/students/1/lessons
+Authorization: Bearer {{token}}
+
+### 22. Получение профиля ученика с геймификацией (токен ученика)
+GET {{EduJoy_HostAddress}}/api/student/profile
+Authorization: Bearer {{token}}
+
+### 23. Получение профиля ребенка с геймификацией (токен родителя)
+GET {{EduJoy_HostAddress}}/api/parent/students/1/profile
+Authorization: Bearer {{token}}
+
+### 24. Получение геймификации группы (токен преподавателя)
+GET {{EduJoy_HostAddress}}/api/teacher/groups/1/gamification
+Authorization: Bearer {{token}}
+
+### 25. Получение информации о преподавателе ребенка (токен родителя)
+GET {{EduJoy_HostAddress}}/api/parent/students/1/teacher
+Authorization: Bearer {{token}}
+
+### 26. Объяснение урока AI (токен ученика)
+POST {{EduJoy_HostAddress}}/api/student/lessons/1/ai/explain
+Authorization: Bearer {{token}}
+
+### 27. Вопрос к AI по уроку (токен ученика)
+POST {{EduJoy_HostAddress}}/api/student/lessons/1/ai/ask
+Content-Type: application/json
+Authorization: Bearer {{token}}
+
+{
+  "lessonId": 1,
+  "question": "Как делить дробь на дробь?"
+}
+
+###
